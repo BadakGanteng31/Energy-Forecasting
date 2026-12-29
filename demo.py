@@ -8,7 +8,7 @@ st.title("Peramalan Radiasi Matahari Jakarta")
 st.write("Pilih tanggal, lalu model menebak radiasinya dari data sampai sehari sebelumnya.")
 
 df = pd.read_csv("data/radiasi_jakarta.csv", index_col="tanggal", parse_dates=True)
-model = joblib.load("data/model.joblib")
+model = joblib.load("data/model_akhir.joblib")
 
 # Tambah satu hari setelah data terakhir, supaya bisa meramal hari yang belum ada datanya
 besok = df.index.max() + pd.Timedelta(days=1)
@@ -40,4 +40,4 @@ riwayat = df.loc[tanggal - pd.Timedelta(days=30): tanggal - pd.Timedelta(days=1)
 st.line_chart(riwayat, y_label="kWh/m² per hari")
 
 st.subheader("Hasil di data uji 2024-2025")
-st.dataframe(pd.read_csv("data/hasil_model.csv").round(3), hide_index=True)
+st.dataframe(pd.read_csv("data/hasil_akhir.csv").round(3), hide_index=True)
