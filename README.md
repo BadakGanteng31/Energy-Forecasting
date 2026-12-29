@@ -41,6 +41,7 @@ MAE dan RMSE dalam kWh/m²/hari, makin kecil makin bagus. Baseline gabungan adal
 Yang saya temukan:
 
 - RMSE Linear Regression dan XGBoost sekitar 3% lebih kecil dari baseline gabungan. Random Forest 2% lebih kecil, tetapi belum terbukti beda. Terhadap baseline musiman, ketiganya 9-11% lebih baik.
+- Saat pengujian diulang untuk setiap tahun 2018-2025, ketiga model lebih baik dari baseline gabungan di semua tahun, rata-rata sekitar 4%. Model terbaiknya berganti-ganti.
 - Linear Regression tidak terbukti kalah dari Random Forest maupun XGBoost, padahal paling sederhana.
 - Skor ini mengandaikan data kemarin sudah tersedia. Data NASA POWER terlambat beberapa hari, dan dengan data yang terlambat R² turun dari sekitar 0,2 ke sekitar 0,1.
 - Model paling sering meleset di musim hujan, dan di hari yang sangat redup atau sangat terang.
@@ -62,11 +63,12 @@ Yang saya temukan:
 | `tuning.ipynb` | mencari pengaturan model |
 | `uji_selisih.ipynb` | mengecek apakah beda skor antar model nyata |
 | `kelompok_fitur.ipynb` | mengecek data mana yang paling membantu |
-| `data/`, `grafik/` | data, tabel hasil, dan gambar |
+| `requirements.txt` | daftar library dan versinya |
+| `data/`, `grafik/`, `hasil/` | data, tabel hasil, dan gambar |
 
 ## Cara menjalankan (Windows)
 
-Jalankan di Command Prompt, dari dalam folder proyek:
+Butuh Python 3.12 ke atas. Jalankan di Command Prompt, dari dalam folder proyek:
 
 ```bat
 py -m venv .venv
@@ -82,7 +84,7 @@ pip install -r requirements.txt
 python -m streamlit run demo.py
 ```
 
-Pilih tanggal dan model, lalu demo menampilkan prediksi dan nilai aslinya. Kalau modelnya gagal dibuka karena versi library berbeda, jalankan ulang `model.ipynb`, lalu `tuning.ipynb`.
+Pilih tanggal dan model, lalu demo menampilkan prediksi dan nilai aslinya. Versi library sudah dikunci di `requirements.txt`. Kalau memakai versi lain dan modelnya gagal dibuka, jalankan ulang `model.ipynb`, lalu `tuning.ipynb`.
 
 ## Keterbatasan
 
