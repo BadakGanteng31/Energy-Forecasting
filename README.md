@@ -11,8 +11,8 @@ radiasi matahari harian memakai data sampai sehari sebelumnya.
 | Baseline (kemarin) | 0,731 | 0,978 | -0,186 |
 | Baseline (musiman) | 0,657 | 0,880 | 0,041 |
 | Linear Regression | 0,590 | 0,787 | 0,232 |
-| Random Forest | 0,600 | 0,802 | 0,202 |
-| XGBoost | 0,589 | 0,792 | 0,222 |
+| Random Forest | 0,594 | 0,796 | 0,214 |
+| XGBoost | 0,587 | 0,786 | 0,233 |
 
 ## Cara menjalankan
 
@@ -23,7 +23,6 @@ pip install -r requirements.txt
 python ambil_data.py
 ```
 
-1. Jalankan semua sel di `eda.ipynb`, `model.ipynb`, lalu `analisis.ipynb`.
+1. Jalankan semua sel secara berurutan di `eda.ipynb`, `model.ipynb`, `analisis.ipynb`, `tuning.ipynb`, `uji_selisih.ipynb`, dan `kelompok_fitur.ipynb`.
 2. Jalankan demo: `python -m streamlit run demo.py`
 
-Pengerjaan proyek ini dibantu LLM (Claude).
