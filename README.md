@@ -9,6 +9,7 @@ radiasi matahari harian memakai data sampai sehari sebelumnya.
 | Model | MAE | RMSE | R² |
 |---|---|---|---|
 | Baseline (kemarin) | 0,731 | 0,978 | -0,186 |
+| Baseline (musiman) | 0,657 | 0,880 | 0,041 |
 | Linear Regression | 0,590 | 0,787 | 0,232 |
 | Random Forest | 0,600 | 0,802 | 0,202 |
 | XGBoost | 0,589 | 0,792 | 0,222 |
@@ -22,7 +23,7 @@ pip install -r requirements.txt
 python ambil_data.py
 ```
 
-1. Jalankan semua sel di `eda.ipynb` dan `model.ipynb`.
+1. Jalankan semua sel di `eda.ipynb`, `model.ipynb`, lalu `analisis.ipynb`.
 2. Jalankan demo: `python -m streamlit run demo.py`
 
 Pengerjaan proyek ini dibantu LLM (Claude).
